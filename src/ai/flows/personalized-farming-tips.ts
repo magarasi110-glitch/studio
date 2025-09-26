@@ -41,11 +41,11 @@ const prompt = ai.definePrompt({
 
   Provide personalized farming tips in Tamil based on the following information:
 
-  Location: {{{location}}}
-  Weather Conditions: {{{weatherCondition}}}
-  Crops Growing: {{{cropsGrowing}}}
+  Location: {{location}}
+  Weather Conditions: {{weatherCondition}}
+  Crops Growing: {{cropsGrowing}}
 
-  Please provide concise and actionable tips to improve yield and efficiency.  The tips should be easy to understand for a Tamil speaking farmer.
+  Please provide concise and actionable tips to improve yield and efficiency. The tips should be easy to understand for a Tamil speaking farmer.
 `,
 });
 

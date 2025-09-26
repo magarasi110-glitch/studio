@@ -11,7 +11,8 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
-  DropdownMenuSubContent
+  DropdownMenuSubContent,
+  DropdownMenuPortal,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useLocale } from "@/lib/i18n.tsx";
@@ -57,11 +58,12 @@ export default function Header() {
               <Settings className="mr-2 h-4 w-4" />
               <span>{t("header.settings")}</span>
             </DropdownMenuItem>
-             <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <Languages className="mr-2 h-4 w-4" />
-                  <span>{t("header.language")}</span>
-                </DropdownMenuSubTrigger>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Languages className="mr-2 h-4 w-4" />
+                <span>{t("header.language")}</span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuPortal>
                 <DropdownMenuSubContent>
                   <DropdownMenuItem onClick={() => setLocale("en")} disabled={locale === "en"}>
                     English
@@ -70,7 +72,8 @@ export default function Header() {
                     தமிழ்
                   </DropdownMenuItem>
                 </DropdownMenuSubContent>
-              </DropdownMenuSub>
+              </DropdownMenuPortal>
+            </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOut className="mr-2 h-4 w-4" />
