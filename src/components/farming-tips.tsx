@@ -14,6 +14,13 @@ import { getPersonalizedFarmingTips } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useLocale } from "@/lib/i18n.tsx";
 
+const districts = [
+  "Tirunelveli", "Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", 
+  "Salem", "Erode", "Vellore", "Thanjavur", "Dindigul"
+];
+
+const crops = ["Paddy", "Onion", "Tomato", "Banana", "Chilli", "Mango"];
+
 const formSchema = z.object({
   location: z.string().min(2, "Location is required"),
   weatherCondition: z.string().min(2, "Weather condition is required"),
@@ -41,14 +48,14 @@ export default function FarmingTips() {
     setLoading(true);
     setTips("");
     try {
-      // For the AI prompt, we translate the inputs to Tamil if the user is using English
+      // For the AI prompt, we translate the inputs to Tamil
       // This helps the AI which is tuned for Tamil.
       const inputForAI = {
         location: t(`districts.${values.location.toLowerCase()}` as any, 'ta') || values.location,
-        weatherCondition: values.weatherCondition,
+        weatherCondition: t(`weather.${values.weatherCondition.toLowerCase()}` as any, 'ta') || values.weatherCondition,
         cropsGrowing: t(`produce.${values.cropsGrowing.toLowerCase()}` as any, 'ta') || values.cropsGrowing,
       };
-
+      
       const result = await getPersonalizedFarmingTips(inputForAI);
       if (result.tips) {
         setTips(result.tips);
@@ -86,9 +93,20 @@ export default function FarmingTips() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t("farmingTips.locationLabel")}</FormLabel>
-                    <FormControl>
-                      <Input placeholder={t("farmingTips.locationPlaceholder")} {...field} />
-                    </FormControl>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t("farmingTips.locationPlaceholder")} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {districts.map(district => (
+                            <SelectItem key={district} value={district}>
+                                {t(`districts.${district.toLowerCase()}`)}
+                            </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -123,9 +141,20 @@ export default function FarmingTips() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t("farmingTips.cropsLabel")}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t("farmingTips.cropsPlaceholder")} {...field} />
-                  </FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                                <SelectValue placeholder={t("farmingTips.cropsPlaceholder")} />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            {crops.map(crop => (
+                                <SelectItem key={crop} value={crop}>
+                                    {t(`produce.${crop.toLowerCase()}`)}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                   <FormMessage />
                 </FormItem>
               )}
