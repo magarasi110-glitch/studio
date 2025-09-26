@@ -123,7 +123,7 @@ const translations = {
         unexpectedError: "ஒரு எதிர்பாராத பிழை ஏற்பட்டது."
     },
     weather: {
-      sunny: "แดดจัด",
+      sunny: "வெயில்",
       cloudy: "மேகமூட்டமாக",
       rainy: "மழை",
       windy: "காற்றோட்டமாக",
@@ -171,7 +171,6 @@ export const LocaleProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     const currentLocale = forceLocale || locale;
     return get(translations[currentLocale], key, key);
   };
-  
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale, t }}>
