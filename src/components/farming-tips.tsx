@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Loader2, Wand2 } from "lucide-react";
 import { getPersonalizedFarmingTips } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import { useLocale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n.tsx";
 
 const formSchema = z.object({
   location: z.string().min(2, "Location is required"),

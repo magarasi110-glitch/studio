@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sun, Cloud, CloudRain, Wind, Thermometer } from "lucide-react";
-import { useLocale } from '@/lib/i18n';
+import { useLocale } from '@/lib/i18n.tsx';
 
 const districts = [
   "Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Tirunelveli", 

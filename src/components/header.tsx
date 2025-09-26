@@ -14,7 +14,7 @@ import {
   DropdownMenuSubContent
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useLocale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n.tsx";
 
 export default function Header() {
   const { t, setLocale, locale } = useLocale();

@@ -3,7 +3,7 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ArrowUpRight, ArrowDownRight, Minus, Banana, Leaf, Utensils } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n.tsx";
 
 const marketData = [
   { crop: "Paddy", icon: <Utensils className="h-5 w-5 text-muted-foreground" />, price: 2150, change: 2.5, unit: "quintal" },

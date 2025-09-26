@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ShoppingCart } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n.tsx";
 import { useToast } from "@/hooks/use-toast";
 
 const produceData = [

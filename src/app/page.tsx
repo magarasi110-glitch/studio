@@ -3,7 +3,7 @@ import WeatherCard from "@/components/weather-card";
 import FarmingTips from "@/components/farming-tips";
 import MarketPrices from "@/components/market-prices";
 import DirectSales from "@/components/direct-sales";
-import { LocaleProvider } from "@/lib/i18n";
+import { LocaleProvider } from "@/lib/i18n.tsx";
 
 export default function Home() {
   return (
