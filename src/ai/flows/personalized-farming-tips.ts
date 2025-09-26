@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -37,18 +38,26 @@ const prompt = ai.definePrompt({
   name: 'personalizedFarmingTipsPrompt',
   input: {schema: PersonalizedFarmingTipsInputSchema},
   output: {schema: PersonalizedFarmingTipsOutputSchema},
-  prompt: `You are an expert agricultural advisor specializing in Tamil Nadu farming practices.
+  prompt: `You are an expert agricultural advisor specializing in farming practices in Tamil Nadu, India.
+Your goal is to provide personalized, actionable farming tips to a Tamil-speaking farmer.
 
-  Provide personalized farming tips based on the following information. The tips must be in the Tamil language.
+The tips MUST be in the Tamil language.
+The response MUST be a valid JSON object that conforms to the following JSON schema.
+{{jsonSchema}}
 
-  Location: {{location}}
-  Weather Conditions: {{weatherCondition}}
-  Crops Growing: {{cropsGrowing}}
+Here is the farmer's information:
+- Location: {{location}}
+- Current Weather: {{weatherCondition}}
+- Crop(s) Being Grown: {{cropsGrowing}}
 
-  Please provide concise and actionable tips to improve yield and efficiency. The tips should be easy to understand for a Tamil speaking farmer.
+Based on this information, provide 2-3 concise and practical tips. The tips should be easy to understand and implement.
 
-  Structure your response to match the following JSON schema:
-  {{jsonSchema}}
+Example of a good response for a farmer in Tirunelveli with sunny weather growing paddy:
+{
+  "tips": "சூரிய ஒளி அதிகமாக இருப்பதால், நெல் பயிர்களுக்கு நீர் பற்றாக்குறை ஏற்படாமல் பார்த்துக் கொள்ளவும். வழக்கத்தை விட ஒரு மணி நேரம் கூடுதலாக நீர் பாய்ச்சுவது நல்லது. மேலும், இலை சுருட்டுப் புழு தாக்குதல் தென்பட்டால், வேப்ப எண்ணெய் கரைசல் தெளிக்கவும்."
+}
+
+Now, generate the tips for the provided farmer information.
 `,
 });
 
