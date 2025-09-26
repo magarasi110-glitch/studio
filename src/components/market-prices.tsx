@@ -1,16 +1,21 @@
+"use client";
+
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ArrowUpRight, ArrowDownRight, Minus, Banana, Leaf, Utensils } from "lucide-react";
+import { useLocale } from "@/lib/i18n";
 
 const marketData = [
-  { crop: "நெல்", icon: <Utensils className="h-5 w-5 text-muted-foreground" />, price: 2150, change: 2.5, unit: "குவிண்டால்" },
-  { crop: "வெங்காயம்", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 1800, change: -1.2, unit: "குவிண்டால்" },
-  { crop: "தக்காளி", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 1200, change: 0, unit: "குவிண்டால்" },
-  { crop: "வாழைப்பழம்", icon: <Banana className="h-5 w-5 text-muted-foreground" />, price: 30, change: 5.0, unit: "டஜன்" },
-  { crop: "மிளகாய்", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 4500, change: -3.1, unit: "குவிண்டால்" },
+  { crop: "Paddy", icon: <Utensils className="h-5 w-5 text-muted-foreground" />, price: 2150, change: 2.5, unit: "quintal" },
+  { crop: "Onion", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 1800, change: -1.2, unit: "quintal" },
+  { crop: "Tomato", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 1200, change: 0, unit: "quintal" },
+  { crop: "Banana", icon: <Banana className="h-5 w-5 text-muted-foreground" />, price: 30, change: 5.0, unit: "dozen" },
+  { crop: "Chilli", icon: <Leaf className="h-5 w-5 text-muted-foreground" />, price: 4500, change: -3.1, unit: "quintal" },
 ];
 
 export default function MarketPrices() {
+  const { t } = useLocale();
+
   const getChangeIndicator = (change: number) => {
     if (change > 0) {
       return <ArrowUpRight className="h-4 w-4 text-green-600" />;
@@ -24,17 +29,17 @@ export default function MarketPrices() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>சந்தை விலைகள்</CardTitle>
-        <CardDescription>இன்றைய நிலவரப்படி பயிர்களின் நேரடி சந்தை விலைகள்.</CardDescription>
+        <CardTitle>{t("marketPrices.title")}</CardTitle>
+        <CardDescription>{t("marketPrices.description")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>பயிர்</TableHead>
-              <TableHead className="text-right">விலை (₹)</TableHead>
-              <TableHead className="text-right">அலகு</TableHead>
-              <TableHead className="text-right">மாற்றம் (%)</TableHead>
+              <TableHead>{t("marketPrices.crop")}</TableHead>
+              <TableHead className="text-right">{t("marketPrices.price")}</TableHead>
+              <TableHead className="text-right">{t("marketPrices.unit")}</TableHead>
+              <TableHead className="text-right">{t("marketPrices.change")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -43,11 +48,11 @@ export default function MarketPrices() {
                 <TableCell className="font-medium">
                   <div className="flex items-center gap-2">
                     {item.icon}
-                    <span>{item.crop}</span>
+                    <span>{t(`produce.${item.crop.toLowerCase()}`)}</span>
                   </div>
                 </TableCell>
                 <TableCell className="text-right">{item.price.toLocaleString('en-IN')}</TableCell>
-                <TableCell className="text-right">{item.unit}</TableCell>
+                <TableCell className="text-right">{t(`units.${item.unit.toLowerCase()}`)}</TableCell>
                 <TableCell className="text-right">
                   <div className={`flex items-center justify-end gap-1 ${item.change > 0 ? 'text-green-600' : item.change < 0 ? 'text-red-600' : 'text-gray-500'}`}>
                     {getChangeIndicator(item.change)}

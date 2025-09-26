@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Loader2, Wand2 } from "lucide-react";
 import { getPersonalizedFarmingTips } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
+import { useLocale } from "@/lib/i18n";
 
 const formSchema = z.object({
   location: z.string().min(2, "Location is required"),
@@ -25,13 +26,14 @@ export default function FarmingTips() {
   const [loading, setLoading] = useState(false);
   const [tips, setTips] = useState("");
   const { toast } = useToast();
+  const { t } = useLocale();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      location: "திருநெல்வேலி",
+      location: "Tirunelveli",
       weatherCondition: "Sunny",
-      cropsGrowing: "நெல்",
+      cropsGrowing: "Paddy",
     },
   });
 
@@ -39,21 +41,29 @@ export default function FarmingTips() {
     setLoading(true);
     setTips("");
     try {
-      const result = await getPersonalizedFarmingTips(values);
+      // For the AI prompt, we translate the inputs to Tamil if the user is using English
+      // This helps the AI which is tuned for Tamil.
+      const inputForAI = {
+        location: t(`districts.${values.location.toLowerCase()}` as any, 'ta') || values.location,
+        weatherCondition: values.weatherCondition,
+        cropsGrowing: t(`produce.${values.cropsGrowing.toLowerCase()}` as any, 'ta') || values.cropsGrowing,
+      };
+
+      const result = await getPersonalizedFarmingTips(inputForAI);
       if (result.tips) {
         setTips(result.tips);
       } else {
         toast({
           variant: "destructive",
-          title: "Error",
-          description: "Failed to get farming tips. Please try again.",
+          title: t("toast.errorTitle"),
+          description: t("toast.farmingTipsError"),
         });
       }
     } catch (error) {
        toast({
           variant: "destructive",
-          title: "Error",
-          description: "An unexpected error occurred.",
+          title: t("toast.errorTitle"),
+          description: t("toast.unexpectedError"),
         });
     } finally {
       setLoading(false);
@@ -63,8 +73,8 @@ export default function FarmingTips() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader>
-        <CardTitle>விவசாய குறிப்புகள்</CardTitle>
-        <CardDescription>தனிப்பயனாக்கப்பட்ட ஆலோசனைகளைப் பெற விவரங்களை உள்ளிடவும்</CardDescription>
+        <CardTitle>{t("farmingTips.title")}</CardTitle>
+        <CardDescription>{t("farmingTips.description")}</CardDescription>
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex-1 flex flex-col">
@@ -75,9 +85,9 @@ export default function FarmingTips() {
                 name="location"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>இடம்</FormLabel>
+                    <FormLabel>{t("farmingTips.locationLabel")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="எ.கா. மதுரை" {...field} />
+                      <Input placeholder={t("farmingTips.locationPlaceholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -88,18 +98,18 @@ export default function FarmingTips() {
                 name="weatherCondition"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>வானிலை</FormLabel>
+                    <FormLabel>{t("farmingTips.weatherLabel")}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select weather" />
+                          <SelectValue placeholder={t("farmingTips.weatherPlaceholder")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Sunny">Sunny</SelectItem>
-                        <SelectItem value="Cloudy">Cloudy</SelectItem>
-                        <SelectItem value="Rainy">Rainy</SelectItem>
-                        <SelectItem value="Windy">Windy</SelectItem>
+                        <SelectItem value="Sunny">{t("weather.sunny")}</SelectItem>
+                        <SelectItem value="Cloudy">{t("weather.cloudy")}</SelectItem>
+                        <SelectItem value="Rainy">{t("weather.rainy")}</SelectItem>
+                        <SelectItem value="Windy">{t("weather.windy")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -112,9 +122,9 @@ export default function FarmingTips() {
               name="cropsGrowing"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>பயிர்கள்</FormLabel>
+                  <FormLabel>{t("farmingTips.cropsLabel")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="எ.கா. நெல், கரும்பு" {...field} />
+                    <Input placeholder={t("farmingTips.cropsPlaceholder")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -133,7 +143,7 @@ export default function FarmingTips() {
               ) : (
                 <Wand2 className="mr-2 h-4 w-4" />
               )}
-              குறிப்புகளைப் பெறு
+              {t("farmingTips.getTipsButton")}
             </Button>
           </CardFooter>
         </form>
