@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -48,15 +49,9 @@ export default function FarmingTips() {
     setLoading(true);
     setTips("");
     try {
-      // For the AI prompt, we translate the inputs to Tamil
-      // This helps the AI which is tuned for Tamil.
-      const inputForAI = {
-        location: t(`districts.${values.location.toLowerCase()}` as any, 'ta') || values.location,
-        weatherCondition: t(`weather.${values.weatherCondition.toLowerCase()}` as any, 'ta') || values.weatherCondition,
-        cropsGrowing: t(`produce.${values.cropsGrowing.toLowerCase()}` as any, 'ta') || values.cropsGrowing,
-      };
-      
-      const result = await getPersonalizedFarmingTips(inputForAI);
+      // Send the english values directly to the AI.
+      // The prompt will instruct the AI to respond in Tamil.
+      const result = await getPersonalizedFarmingTips(values);
       if (result.tips) {
         setTips(result.tips);
       } else {

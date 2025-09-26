@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useState, useContext, ReactNode } from 'react';
@@ -8,7 +9,7 @@ type Locale = 'en' | 'ta';
 const translations = {
   en: {
     header: {
-      title: "Farmer's Service",
+      title: "Uzhavan Sevai",
       myAccount: "My Account",
       profile: "Profile",
       settings: "Settings",
