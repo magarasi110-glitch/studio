@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "produce-tomato",
+      "description": "Fresh, ripe tomatoes",
+      "imageUrl": "https://images.unsplash.com/photo-1683008952458-dc02ac67f382?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMHRvbWF0b2VzfGVufDB8fHx8MTc1ODgyNjQzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh tomatoes"
+    },
+    {
+      "id": "produce-onion",
+      "description": "Locally grown onions",
+      "imageUrl": "https://images.unsplash.com/photo-1637057755212-e7d3798a74f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbmlvbnMlMjB2ZWdldGFibGV8ZW58MHx8fHwxNzU4ODc4MTY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "onions vegetable"
+    },
+    {
+      "id": "produce-rice",
+      "description": "Sack of premium quality rice",
+      "imageUrl": "https://images.unsplash.com/photo-1678078475645-3c001b5d28fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyaWNlJTIwZ3JhaW5zfGVufDB8fHx8MTc1ODg3ODE2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice grains"
+    },
+    {
+      "id": "produce-mango",
+      "description": "Juicy seasonal mangoes",
+      "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW5nbyUyMGZydWl0fGVufDB8fHx8MTc1ODc2Njg4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mango fruit"
+    },
+    {
+      "id": "produce-banana",
+      "description": "Bunch of fresh bananas",
+      "imageUrl": "https://images.unsplash.com/photo-1668762924635-a3683caf32bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYW5hbmElMjBidW5jaHxlbnwwfHx8fDE3NTg3OTU5OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "banana bunch"
+    },
+    {
+      "id": "produce-chilli",
+      "description": "Spicy red chillies",
+      "imageUrl": "https://images.unsplash.com/photo-1707857204225-b526447975ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWQlMjBjaGlsbGllc3xlbnwwfHx8fDE3NTg4NzgxNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red chillies"
+    }
+  ]
 }
