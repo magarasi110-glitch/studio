@@ -39,13 +39,16 @@ const prompt = ai.definePrompt({
   output: {schema: PersonalizedFarmingTipsOutputSchema},
   prompt: `You are an expert agricultural advisor specializing in Tamil Nadu farming practices.
 
-  Provide personalized farming tips in Tamil based on the following information:
+  Provide personalized farming tips based on the following information. The tips must be in the Tamil language.
 
   Location: {{location}}
   Weather Conditions: {{weatherCondition}}
   Crops Growing: {{cropsGrowing}}
 
   Please provide concise and actionable tips to improve yield and efficiency. The tips should be easy to understand for a Tamil speaking farmer.
+
+  Structure your response to match the following JSON schema:
+  {{jsonSchema}}
 `,
 });
 
